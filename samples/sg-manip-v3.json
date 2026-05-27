@@ -1,0 +1,103 @@
+{
+  "id": "sample:sg-manip-v3",
+  "name": "sg/manip_demos_v3",
+  "description": "Singapore manipulation demos · 6000 frames · bimanual VLA training set",
+  "issued_at": "2026-05-24T00:00:00Z",
+  "jurisdiction_origin": "sg",
+  "total_frames": 6000,
+  "sources": [
+    {
+      "name": "sg/manip_demos_v3",
+      "weight": 0.50,
+      "frames": 3000,
+      "jurisdiction": "sg",
+      "modalities": ["rgb", "joint_state", "depth", "tactile", "gaze"],
+      "collectors": 18,
+      "duration_hours": 41.7
+    },
+    {
+      "name": "openx/bridge_v2",
+      "weight": 0.30,
+      "frames": 1800,
+      "jurisdiction": "us",
+      "modalities": ["rgb", "joint_state", "depth"],
+      "collectors": 11,
+      "duration_hours": 25.0
+    },
+    {
+      "name": "jp/dexterous_v1",
+      "weight": 0.20,
+      "frames": 1200,
+      "jurisdiction": "jp",
+      "modalities": ["rgb", "joint_state", "tactile"],
+      "collectors": 7,
+      "duration_hours": 16.7
+    }
+  ],
+  "modalities": [
+    { "name": "rgb",         "coverage": 1.00, "frames": 6000 },
+    { "name": "joint_state", "coverage": 1.00, "frames": 6000 },
+    { "name": "depth",       "coverage": 0.80, "frames": 4800 },
+    { "name": "tactile",     "coverage": 0.60, "frames": 3600 },
+    { "name": "gaze",        "coverage": 0.40, "frames": 2400 }
+  ],
+  "jurisdictions": [
+    { "name": "sg", "pct": 0.60, "frames": 3600 },
+    { "name": "us", "pct": 0.25, "frames": 1500 },
+    { "name": "jp", "pct": 0.15, "frames":  900 }
+  ],
+  "quality": [
+    { "name": "passed",       "count": 4680, "pct": 0.78 },
+    { "name": "borderline",   "count": 1080, "pct": 0.18 },
+    { "name": "leakage_risk", "count":  240, "pct": 0.04 }
+  ],
+  "lineage_root": "sha256:b3f4...8c2a",
+  "manifest_uri": "co://samples/sg-manip-v3/manifest.json",
+  "size_mb": 0.012,
+  "frames": [
+    {
+      "frame_id": "frm_a3f9e2c1_0001",
+      "source": { "id": "rec_sg_2026_04_18", "jurisdiction": "sg", "collector": "collector_max_2026_04" },
+      "modality": "rgb+tactile",
+      "lineage": [
+        { "node": "rec_sg_2026_04_18",    "type": "source",          "jurisdiction": "sg", "ts": "2026-04-18T09:14:22Z" },
+        { "node": "pii_scanner_v2",       "type": "pii_scanner",     "jurisdiction": "sg", "ts": "2026-04-19T03:02:11Z" },
+        { "node": "skill_sig_bimanual_v1","type": "skill_signature", "jurisdiction": "sg", "ts": "2026-04-19T03:08:47Z" },
+        { "node": "retargeter_arx5_v3",   "type": "retargeter",      "jurisdiction": "sg", "ts": "2026-04-19T03:15:09Z" },
+        { "node": "frm_a3f9e2c1_0001",    "type": "frame",           "jurisdiction": "sg", "ts": "2026-04-19T03:15:09Z" }
+      ],
+      "merkle_proof": "sha256:7a3f...e2c1",
+      "merkle_verified": true
+    },
+    {
+      "frame_id": "frm_a3f9e2c1_0420",
+      "source": { "id": "rec_openx_bridge_v2_037", "jurisdiction": "us", "collector": "openx_bridge_us_037" },
+      "modality": "rgb+depth",
+      "lineage": [
+        { "node": "rec_openx_bridge_v2_037", "type": "source",          "jurisdiction": "us", "ts": "2025-11-03T19:22:01Z" },
+        { "node": "pii_scanner_v2",          "type": "pii_scanner",     "jurisdiction": "us", "ts": "2026-02-11T07:01:00Z" },
+        { "node": "co_gateway_us_to_sg",     "type": "cross_zone",      "jurisdiction": "sg", "ts": "2026-02-11T07:03:18Z" },
+        { "node": "skill_sig_reach_v2",      "type": "skill_signature", "jurisdiction": "sg", "ts": "2026-02-11T07:05:42Z" },
+        { "node": "retargeter_arx5_v3",      "type": "retargeter",      "jurisdiction": "sg", "ts": "2026-02-11T07:08:11Z" },
+        { "node": "frm_a3f9e2c1_0420",       "type": "frame",           "jurisdiction": "sg", "ts": "2026-02-11T07:08:11Z" }
+      ],
+      "merkle_proof": "sha256:1b8c...3d44",
+      "merkle_verified": true
+    },
+    {
+      "frame_id": "frm_a3f9e2c1_2117",
+      "source": { "id": "rec_jp_dexterous_v1_011", "jurisdiction": "jp", "collector": "jp_dex_kanto_011" },
+      "modality": "rgb+tactile+joint",
+      "lineage": [
+        { "node": "rec_jp_dexterous_v1_011", "type": "source",          "jurisdiction": "jp", "ts": "2026-03-28T11:00:42Z" },
+        { "node": "pii_scanner_v2",          "type": "pii_scanner",     "jurisdiction": "jp", "ts": "2026-03-29T02:30:10Z" },
+        { "node": "co_gateway_jp_to_sg",     "type": "cross_zone",      "jurisdiction": "sg", "ts": "2026-03-29T02:31:55Z" },
+        { "node": "skill_sig_dexterous_v1",  "type": "skill_signature", "jurisdiction": "sg", "ts": "2026-03-29T02:35:21Z" },
+        { "node": "retargeter_arx5_v3",      "type": "retargeter",      "jurisdiction": "sg", "ts": "2026-03-29T02:38:44Z" },
+        { "node": "frm_a3f9e2c1_2117",       "type": "frame",           "jurisdiction": "sg", "ts": "2026-03-29T02:38:44Z" }
+      ],
+      "merkle_proof": "sha256:9f02...a778",
+      "merkle_verified": true
+    }
+  ]
+}

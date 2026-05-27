@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- web-demo: stub window.__TAURI__ before main.js -->
+  <script src="web-shim.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Code</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="vendor/xterm/xterm.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- CYB-1176 panel three-state foundation (loading / empty / error / filled) -->
+  <link rel="stylesheet" href="panel-state.css">
+
+  <script src="vendor/echarts/echarts.js"></script>
+</head>
+<body>
+  <!-- Matrix rain canvas (boot reveal, ~1.5s then fades) — z-index above content -->
+  <canvas id="matrix-rain" aria-hidden="true"></canvas>
+
+  <!-- Scanline overlay (CRT effect) — fixed, doesn't scroll, pointer-events: none -->
+  <div class="scanlines" aria-hidden="true"></div>
+  <!-- Subtle vignette darkening edges -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="title-bar" data-tauri-drag-region>
+    <div class="title-left">
+      <span class="logo" aria-label="Cyber Code">▰ CYBER CODE</span>
+      <span class="version">v0.1.0</span>
+    </div>
+    <div class="title-right">
+      <span class="status" id="status">offline</span>
+    </div>
+  </header>
+
+  <nav class="tab-bar" role="tablist" aria-label="panels">
+    <button class="tab active" data-panel="terminal" role="tab" aria-selected="true">▰ TERMINAL</button>
+    <button class="tab" data-panel="data-health" role="tab" aria-selected="false">DATA HEALTH</button>
+    <button class="tab" data-panel="data-layers" role="tab" aria-selected="false">DATA LAYERS</button>
+    <button class="tab" data-panel="dashboard" role="tab" aria-selected="false">L4 DASHBOARD</button>
+    <span class="tab-spacer"></span>
+    <span class="tab-meta dim">w5.9 mock data · live sync W6.x</span>
+  </nav>
+
+  <main>
+    <section id="panel-terminal" class="panel active" role="tabpanel">
+      <div id="terminal" aria-label="terminal"></div>
+      <footer class="hint">
+        <span class="hint-section">
+          <span class="hint-key">[Enter]</span>
+          spawn <code>cybercode version</code>
+        </span>
+        <span class="hint-section">
+          <span class="hint-key dim">[Cmd+K]</span>
+          <span class="dim">command palette</span>
+          <span class="dim future">· W5.5+</span>
+        </span>
+        <span class="hint-section right">
+          <span class="dim">DEC-032 · Tauri shell W5.2</span>
+        </span>
+      </footer>
+    </section>
+
+    <section id="panel-data-health" class="panel" role="tabpanel" hidden>
+      <div class="chart-grid">
+        <div class="chart-slot" id="chart-sources"></div>
+        <div class="chart-slot" id="chart-modalities"></div>
+        <div class="chart-slot" id="chart-jurisdictions"></div>
+        <div class="chart-slot" id="chart-quality"></div>
+      </div>
+      <footer class="hint">
+        <span class="hint-section">
+          <span class="hint-key dim">[mock]</span>
+          <span class="dim">data from MOCK constant in dataviz.js</span>
+        </span>
+        <span class="hint-section right">
+          <span class="dim">CYB-1153 · W6.x live sync from compose_dataset MCP events</span>
+        </span>
+      </footer>
+    </section>
+
+    <section id="panel-data-layers" class="panel" role="tabpanel" hidden>
+      <div id="data-layers-host"></div>
+      <footer class="hint">
+        <span class="hint-section">
+          <span class="hint-key dim">[层次感视图]</span>
+          <span class="dim">L1 KPI · L2 分布 · L3 时序 · L4 异常 · CYB-1240</span>
+        </span>
+        <span class="hint-section right">
+          <span class="dim">mock · live sync from FastCycle pipeline W6.x (#17/#18)</span>
+        </span>
+      </footer>
+    </section>
+
+    <section id="panel-dashboard" class="panel" role="tabpanel" hidden>
+      <div id="dashboard-host"></div>
+      <footer class="hint">
+        <span class="hint-section">
+          <span class="hint-key dim">[L4]</span>
+          <span class="dim">global view · CYB-1161 · W5.18</span>
+        </span>
+        <span class="hint-section right">
+          <span class="dim">live data sync W6.x</span>
+        </span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="vendor/xterm/xterm.js"></script>
+  <script src="vendor/xterm/addon-fit.js"></script>
+  <script type="module" src="main.js"></script>
+
+  <div id="web-demo-badge" aria-hidden="true">PUBLIC DEMO · mock data · <a href="https://github.com/CyberOrigin2077/CyberCode" target="_blank" rel="noopener">install the App for live</a></div>
+  <style>
+    #web-demo-badge {
+      position: fixed; bottom: 10px; right: 12px; z-index: 9999;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.5px;
+      color: #66e0ff; background: rgba(5, 8, 16, 0.82);
+      border: 1px solid #ff2cdc; border-radius: 3px; padding: 5px 9px;
+      box-shadow: 0 0 12px rgba(255, 44, 220, 0.35); pointer-events: auto;
+    }
+    #web-demo-badge a { color: #ffd700; text-decoration: none; }
+    #web-demo-badge a:hover { text-decoration: underline; }
+  </style>
+</body>
+</html>

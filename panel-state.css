@@ -1,0 +1,131 @@
+/* CYB-1176 · Panel three-state foundation: loading / empty / error / filled
+ *
+ * Reusable CSS for any panel that needs the loading-skeleton / empty-hint /
+ * error-line UX pattern. Style baseline is W5.7 cert-reveal's dim error line
+ * extended with CP2077 gray-grid empty state + pulsing skeleton.
+ *
+ * Adoption: see app/src/panel-state.js (attachPanelState helper) or
+ * docs/internal/panel-state-adoption.md for the per-panel pattern.
+ */
+
+/* Host container — set data-panel-state to switch between states.
+ * Three sibling scaffold elements (.panel-state-skeleton / -empty / -error)
+ * are injected by attachPanelState() and toggled by the data attribute. */
+.panel-state-host {
+  position: relative;
+  min-height: 200px;
+}
+
+.panel-state-host[data-panel-state="loading"] > .panel-state-content { display: none; }
+.panel-state-host[data-panel-state="loading"] > .panel-state-skeleton { display: block; }
+.panel-state-host[data-panel-state="empty"] > .panel-state-content { display: none; }
+.panel-state-host[data-panel-state="empty"] > .panel-state-empty { display: flex; }
+.panel-state-host[data-panel-state="error"] > .panel-state-content { display: none; }
+.panel-state-host[data-panel-state="error"] > .panel-state-error { display: flex; }
+.panel-state-host[data-panel-state="filled"] > .panel-state-skeleton,
+.panel-state-host[data-panel-state="filled"] > .panel-state-empty,
+.panel-state-host[data-panel-state="filled"] > .panel-state-error { display: none; }
+
+/* Default-hidden scaffold elements — only shown when state matches above. */
+.panel-state-skeleton,
+.panel-state-empty,
+.panel-state-error { display: none; }
+
+/* ─── Skeleton · pulsing dim block ──────────────────────────────────────── */
+.panel-state-skeleton {
+  background: linear-gradient(90deg, #1a1a2a 0%, #2a2f3d 50%, #1a1a2a 100%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  min-height: 120px;
+  animation: panel-state-pulse 1.5s infinite ease-in-out;
+}
+@keyframes panel-state-pulse {
+  0%, 100% { background-position: 200% 0; }
+  50% { background-position: -200% 0; }
+}
+
+/* ─── Empty state · CP2077 dashed icon + action hint ────────────────────── */
+.panel-state-empty {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  color: #6a7080;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  gap: 12px;
+  text-align: center;
+}
+.panel-state-empty-icon {
+  width: 48px;
+  height: 48px;
+  border: 1px dashed #4a5582;
+  background:
+    linear-gradient(rgba(74, 85, 130, 0.25) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, rgba(74, 85, 130, 0.25) 1px, transparent 1px) 0 0 / 12px 12px;
+}
+.panel-state-empty-text {
+  color: #8a8aaa;
+  letter-spacing: 0.04em;
+}
+.panel-state-empty-hint {
+  color: #5a6580;
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* ─── Error state · dim red line + Retry button + Open logs link ────────── */
+.panel-state-error {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 20px 24px;
+  gap: 14px;
+  font-family: "JetBrains Mono", monospace;
+}
+.panel-state-error-line {
+  color: var(--cp-red, #ff2c4c);
+  font-size: 13px;
+  padding: 10px 14px;
+  background: rgba(255, 44, 76, 0.08);
+  border-left: 2px solid var(--cp-red, #ff2c4c);
+  word-break: break-word;
+  line-height: 1.4;
+}
+.panel-state-error-line::before {
+  content: "▰ ";
+  opacity: 0.7;
+}
+.panel-state-error-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.panel-state-error-btn {
+  background: rgba(70, 216, 255, 0.08);
+  color: #46d8ff;
+  border: 1px solid #46d8ff;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: background 120ms ease;
+}
+.panel-state-error-btn:hover {
+  background: rgba(70, 216, 255, 0.18);
+}
+.panel-state-error-btn:focus-visible {
+  outline: 1px solid #46d8ff;
+  outline-offset: 2px;
+}
+.panel-state-error-logs {
+  color: #8a8aaa;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+}
+.panel-state-error-logs:hover { color: #aaaadd; }
